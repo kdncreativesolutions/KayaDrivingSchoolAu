@@ -11,57 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
     lucide.createIcons();
   }
 
-  // ── Custom Cursor ──────────────────────────────
-  const cursorDot = document.createElement('div');
-  cursorDot.classList.add('cursor-dot');
-  document.body.appendChild(cursorDot);
-
-  const cursorOutline = document.createElement('div');
-  cursorOutline.classList.add('cursor-outline');
-  document.body.appendChild(cursorOutline);
-
-  let mouseX = 0, mouseY = 0;
-  let outlineX = 0, outlineY = 0;
-
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-
-    // Dot follows instantly
-    cursorDot.style.left = `${mouseX}px`;
-    cursorDot.style.top = `${mouseY}px`;
-  });
-
-  // Outline follows with slight delay using requestAnimationFrame
-  function animateCursor() {
-    let distX = mouseX - outlineX;
-    let distY = mouseY - outlineY;
-
-    outlineX = outlineX + (distX * 0.15);
-    outlineY = outlineY + (distY * 0.15);
-
-    cursorOutline.style.left = `${outlineX}px`;
-    cursorOutline.style.top = `${outlineY}px`;
-
-    requestAnimationFrame(animateCursor);
-  }
-  animateCursor();
-
-  // Hover effects on links/buttons/interactive elements
-  const hoverElements = document.querySelectorAll('a, button, .btn, .faq-question');
-  hoverElements.forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      cursorOutline.style.width = '60px';
-      cursorOutline.style.height = '60px';
-      cursorOutline.style.backgroundColor = 'rgba(250, 204, 21, 0.1)';
-    });
-    el.addEventListener('mouseleave', () => {
-      cursorOutline.style.width = '40px';
-      cursorOutline.style.height = '40px';
-      cursorOutline.style.backgroundColor = 'transparent';
-    });
-  });
-
   // ── Footer Year ────────────────────────────────
   const yearEl = document.getElementById('footerYear');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -283,78 +232,20 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   checkHeroReveal();
 
-  // ── Testimonial Slider ─────────────────────────
+  // ── Testimonial Google Reviews Marquee ──────────
   const slider = document.getElementById('testimonialSlider');
-  const prevBtn = document.getElementById('prevBtn');
-  const nextBtn = document.getElementById('nextBtn');
-  const dotsContainer = document.getElementById('sliderDots');
 
-  if (slider && prevBtn && nextBtn) {
-    const cards = slider.querySelectorAll('.testimonial-card');
-    let currentIndex = 0;
-
-    function getVisibleCount() {
-      if (window.innerWidth <= 768) return 1;
-      if (window.innerWidth <= 900) return 2;
-      return 3;
-    }
-
-    function getTotalSlides() {
-      return Math.max(1, cards.length - getVisibleCount() + 1);
-    }
-
-    // Build dots
-    function buildDots() {
-      dotsContainer.innerHTML = '';
-      const total = getTotalSlides();
-      for (let i = 0; i < total; i++) {
-        const dot = document.createElement('div');
-        dot.className = 'dot' + (i === currentIndex ? ' active' : '');
-        dot.addEventListener('click', () => goTo(i));
-        dotsContainer.appendChild(dot);
-      }
-    }
-
-    function updateDots() {
-      const dots = dotsContainer.querySelectorAll('.dot');
-      dots.forEach((dot, i) => {
-        dot.classList.toggle('active', i === currentIndex);
+  if (slider) {
+    const cards = Array.from(slider.querySelectorAll('.testimonial-card'));
+    if (cards.length > 0) {
+      // Duplicate cards once so CSS translate3d(-50%, 0, 0) loops seamlessly
+      cards.forEach(card => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        slider.appendChild(clone);
       });
+      slider.classList.add('is-marquee');
     }
-
-    function goTo(index) {
-      const total = getTotalSlides();
-      currentIndex = Math.max(0, Math.min(index, total - 1));
-      const cardWidth = cards[0].offsetWidth + 32; // gap: 2rem = 32px
-      slider.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
-      updateDots();
-    }
-
-    prevBtn.addEventListener('click', () => goTo(currentIndex - 1));
-    nextBtn.addEventListener('click', () => goTo(currentIndex + 1));
-
-    // Auto-play
-    let autoPlayInterval = setInterval(() => {
-      const total = getTotalSlides();
-      goTo((currentIndex + 1) % total);
-    }, 5000);
-
-    slider.parentElement.addEventListener('mouseenter', () => clearInterval(autoPlayInterval));
-    slider.parentElement.addEventListener('mouseleave', () => {
-      autoPlayInterval = setInterval(() => {
-        const total = getTotalSlides();
-        goTo((currentIndex + 1) % total);
-      }, 5000);
-    });
-
-    window.addEventListener('resize', () => {
-      currentIndex = 0;
-      buildDots();
-      goTo(0);
-    });
-
-    buildDots();
-    goTo(0);
   }
 
   // ── Active Nav Link Highlight ──────────────────
