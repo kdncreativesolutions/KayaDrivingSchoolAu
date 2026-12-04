@@ -193,6 +193,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       display: none;
     }
 
+    .error-msg.red-alert {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fca5a5;
+      border-left: 4px solid #ef4444;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
     .form-group textarea {
       resize: vertical;
       min-height: 120px;
@@ -399,9 +409,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
               <div class="form-group">
                 <label for="phone">Phone Number *</label>
-                <input type="tel" id="phone" name="phone" placeholder="04XX XXX XXX" required
-                  pattern="^(?:\+?61|0)[2-478](?:[ -]?[0-9]){8}$" />
-                <div class="error-msg">Please enter a valid Australian phone number.</div>
+                <input type="tel" id="phone" name="phone" placeholder="e.g. 0412345678" required
+                  inputmode="numeric" maxlength="10" pattern="^[0-9]{9,10}$" />
+                <div class="error-msg red-alert" role="alert">Please enter a valid 9 or 10 digit number.</div>
               </div>
             </div>
 
@@ -743,18 +753,48 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     const form = document.getElementById('contactForm');
     const formSuccess = document.getElementById('formSuccess');
     if (form) {
+      const phoneInput = document.getElementById('phone');
+      const setFieldError = (input, isInvalid) => {
+        const errorMsg = input.nextElementSibling;
+        input.classList.toggle('invalid', isInvalid);
+        if (errorMsg && errorMsg.classList.contains('error-msg')) {
+          errorMsg.style.display = isInvalid ? 'block' : 'none';
+        }
+      };
+
+      const validatePhone = () => {
+        if (!phoneInput) return true;
+        const digits = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+        if (phoneInput.value !== digits) {
+          phoneInput.value = digits;
+        }
+        const isPhoneValid = digits.length === 9 || digits.length === 10;
+        setFieldError(phoneInput, !isPhoneValid);
+        return isPhoneValid;
+      };
+
+      if (phoneInput) {
+        phoneInput.addEventListener('keydown', (e) => {
+          if (e.ctrlKey || e.metaKey || e.altKey) return;
+          const allowedKeys = ['Backspace', 'Delete', 'Tab', 'Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
+          if (allowedKeys.includes(e.key)) return;
+          const hasSelection = phoneInput.selectionStart !== phoneInput.selectionEnd;
+          if (!/^[0-9]$/.test(e.key) || (phoneInput.value.length >= 10 && !hasSelection)) {
+            e.preventDefault();
+          }
+        });
+
+        phoneInput.addEventListener('input', validatePhone);
+        phoneInput.addEventListener('blur', validatePhone);
+      }
+
       // Real-time validation removal
       const inputs = form.querySelectorAll('input, select, textarea');
       inputs.forEach(input => {
+        if (input === phoneInput) return;
         input.addEventListener('input', () => {
-          if (input.classList.contains('invalid')) {
-            if (input.checkValidity()) {
-              input.classList.remove('invalid');
-              const errorMsg = input.nextElementSibling;
-              if (errorMsg && errorMsg.classList.contains('error-msg')) {
-                errorMsg.style.display = 'none';
-              }
-            }
+          if (input.classList.contains('invalid') && input.checkValidity()) {
+            setFieldError(input, false);
           }
         });
       });
@@ -764,20 +804,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         let isValid = true;
         inputs.forEach(input => {
+          if (input === phoneInput) {
+            if (!validatePhone()) {
+              isValid = false;
+            }
+            return;
+          }
           if (input.hasAttribute('required') || input.value !== '') {
             if (!input.checkValidity()) {
               isValid = false;
-              input.classList.add('invalid');
-              const errorMsg = input.nextElementSibling;
-              if (errorMsg && errorMsg.classList.contains('error-msg')) {
-                errorMsg.style.display = 'block';
-              }
+              setFieldError(input, true);
             } else {
-              input.classList.remove('invalid');
-              const errorMsg = input.nextElementSibling;
-              if (errorMsg && errorMsg.classList.contains('error-msg')) {
-                errorMsg.style.display = 'none';
-              }
+              setFieldError(input, false);
             }
           }
         });
@@ -807,11 +845,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             if (formSuccess) {
               formSuccess.style.display = 'block';
               form.reset();
-              inputs.forEach(input => {
-                input.classList.remove('invalid');
-                const errorMsg = input.nextElementSibling;
-                if (errorMsg && errorMsg.classList.contains('error-msg')) errorMsg.style.display = 'none';
-              });
+              inputs.forEach(input => setFieldError(input, false));
               formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
           })
