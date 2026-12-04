@@ -309,6 +309,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     @media (max-width: 900px) {
       .contact-grid {
         grid-template-columns: 1fr;
+        gap: 2.5rem;
       }
 
       .form-row {
@@ -316,6 +317,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       }
 
       .booking-form {
+        order: -1;
         padding: 2rem;
       }
     }
@@ -380,19 +382,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </header>
 
-  <section class="page-hero">
+  <section class="page-hero page-hero--clean">
     <div class="container">
-      <span class="section-tag gsap-reveal-up">Get In Touch</span>
-      <h1 class="gsap-reveal-up">Contact <span class="text-yellow">KAYA</span> Driving School</h1>
-      <p class="gsap-reveal-up">Have a question or ready to book? We'd love to hear from you. Our friendly team is
-        available 7 days a week.</p>
-      <div class="breadcrumb gsap-reveal-up">
-        <a href="index.html">Home</a> <span>&rsaquo;</span> <span>Contact</span>
-      </div>
+      <nav class="breadcrumb breadcrumb--top gsap-reveal-up" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <span>Contact Us</span>
+      </nav>
+      <h1 class="gsap-reveal-up">Contact KAYA <span class="text-yellow">Driving School</span></h1>
     </div>
   </section>
 
-  <section class="section" id="booking">
+  <section class="section contact-main-section" id="booking">
     <div class="container">
       <div class="contact-grid">
         <!-- Info Cards -->
