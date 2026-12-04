@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Booking Request - KAYA Driving School</title>
+</head>
+<body style="margin:0;padding:0;background-color:#F4F4F0;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1A1A2E;-webkit-font-smoothing:antialiased;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F4F4F0;padding:32px 16px;">
+    <tr>
+      <td align="center">
+        <!-- Main Container -->
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%;background-color:#FFFFFF;border-radius:16px;overflow:hidden;border:1px solid #EAE6DA;box-shadow:0 8px 30px rgba(26,26,46,0.08);">
+          
+          <!-- Top Accent Bar -->
+          <tr>
+            <td style="height:6px;background-color:#FACC15;font-size:0;line-height:0;">&nbsp;</td>
+          </tr>
+
+          <!-- Header -->
+          <tr>
+            <td style="padding:28px 32px 20px;background-color:#FFFFFF;border-bottom:1px solid #F0EEE8;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="left" valign="middle">
+                    <img src="https://kayadrivingschool.com.au/assets/logo.png" alt="KAYA Driving School" width="120" style="display:block;max-width:120px;height:auto;border:0;" />
+                  </td>
+                  <td align="right" valign="middle">
+                    <span style="display:inline-block;background-color:#FEF9C3;color:#854D0E;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;padding:6px 14px;border-radius:999px;border:1px solid #FDE047;">
+                      New Booking Request
+                    </span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Title Banner -->
+          <tr>
+            <td style="padding:28px 32px 12px;">
+              <h1 style="margin:0 0 8px;font-size:22px;line-height:1.3;font-weight:800;color:#1A1A2E;">
+                New Lesson Enquiry from {{firstName}} {{lastName}}
+              </h1>
+              <p style="margin:0;font-size:14px;line-height:1.6;color:#4B5563;">
+                A student has submitted a booking request through the website. Please contact them within 2-3 working hours.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Quick Action Buttons -->
+          <tr>
+            <td style="padding:12px 32px 24px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="padding-right:10px;padding-bottom:8px;">
+                    <a href="tel:{{phone}}" style="display:inline-block;background-color:#FACC15;color:#1A1A2E;text-decoration:none;font-size:13px;font-weight:700;padding:11px 20px;border-radius:8px;">
+                      Call {{phone}}
+                    </a>
+                  </td>
+                  <td style="padding-bottom:8px;">
+                    <a href="mailto:{{email}}" style="display:inline-block;background-color:#1A1A2E;color:#FFFFFF;text-decoration:none;font-size:13px;font-weight:700;padding:11px 20px;border-radius:8px;">
+                      Reply via Email
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Student Details Table -->
+          <tr>
+            <td style="padding:0 32px 24px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FAFAF8;border:1px solid #F0EEE8;border-radius:12px;overflow:hidden;">
+                <tr>
+                  <td colspan="2" style="padding:14px 20px;background-color:#1A1A2E;color:#FFFFFF;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;">
+                    Student &amp; Booking Details
+                  </td>
+                </tr>
+                <tr>
+                  <td width="38%" style="padding:12px 20px;font-size:13px;font-weight:600;color:#6B7280;border-bottom:1px solid #F0EEE8;">Full Name</td>
+                  <td width="62%" style="padding:12px 20px;font-size:14px;font-weight:700;color:#1A1A2E;border-bottom:1px solid #F0EEE8;">{{firstName}} {{lastName}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:12px 20px;font-size:13px;font-weight:600;color:#6B7280;border-bottom:1px solid #F0EEE8;">Email Address</td>
+                  <td style="padding:12px 20px;font-size:14px;color:#1A1A2E;border-bottom:1px solid #F0EEE8;">
+                    <a href="mailto:{{email}}" style="color:#1A1A2E;text-decoration:underline;">{{email}}</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:12px 20px;font-size:13px;font-weight:600;color:#6B7280;border-bottom:1px solid #F0EEE8;">Phone Number</td>
+                  <td style="padding:12px 20px;font-size:14px;font-weight:700;color:#1A1A2E;border-bottom:1px solid #F0EEE8;">
+                    <a href="tel:{{phone}}" style="color:#1A1A2E;text-decoration:none;">{{phone}}</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:12px 20px;font-size:13px;font-weight:600;color:#6B7280;border-bottom:1px solid #F0EEE8;">Course Selected</td>
+                  <td style="padding:12px 20px;font-size:14px;font-weight:700;color:#B45309;border-bottom:1px solid #F0EEE8;">{{service}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:12px 20px;font-size:13px;font-weight:600;color:#6B7280;border-bottom:1px solid #F0EEE8;">Licence Type</td>
+                  <td style="padding:12px 20px;font-size:14px;color:#1A1A2E;border-bottom:1px solid #F0EEE8;">{{licenceType}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:12px 20px;font-size:13px;font-weight:600;color:#6B7280;border-bottom:1px solid #F0EEE8;">Preferred Date</td>
+                  <td style="padding:12px 20px;font-size:14px;color:#1A1A2E;border-bottom:1px solid #F0EEE8;">{{preferredDate}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:12px 20px;font-size:13px;font-weight:600;color:#6B7280;border-bottom:1px solid #F0EEE8;">Preferred Time</td>
+                  <td style="padding:12px 20px;font-size:14px;color:#1A1A2E;border-bottom:1px solid #F0EEE8;">{{preferredTime}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:12px 20px;font-size:13px;font-weight:600;color:#6B7280;">Pickup Suburb</td>
+                  <td style="padding:12px 20px;font-size:14px;color:#1A1A2E;">{{suburb}}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Message Box -->
+          <tr>
+            <td style="padding:0 32px 28px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FFFDF2;border:1px solid #FDE68A;border-left:4px solid #FACC15;border-radius:8px;">
+                <tr>
+                  <td style="padding:16px 20px;">
+                    <p style="margin:0 0 6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#92400E;">
+                      Additional Message
+                    </p>
+                    <p style="margin:0;font-size:14px;line-height:1.6;color:#1A1A2E;white-space:pre-line;">
+                      {{message}}
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:20px 32px;background-color:#1A1A2E;color:#CBD5E1;text-align:center;">
+              <p style="margin:0 0 4px;font-size:13px;font-weight:700;color:#FFFFFF;">KAYA Driving School — Canberra, ACT</p>
+              <p style="margin:0;font-size:12px;color:#94A3B8;">
+                Sent from website booking form at <a href="https://kayadrivingschool.com.au/contact.html" style="color:#FACC15;text-decoration:none;">kayadrivingschool.com.au</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
