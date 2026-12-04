@@ -539,10 +539,10 @@ p {
 
 .hero-parallax-bg {
   position: absolute;
-  top: -20%;
-  left: -5%;
-  right: -5%;
-  bottom: -20%;
+  top: calc(var(--header-height) - 12px);
+  left: -2%;
+  right: -2%;
+  bottom: -14px;
   z-index: 0;
   will-change: transform;
 }
@@ -551,17 +551,18 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: 68% 18%;
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(100deg,
-      rgba(255, 255, 255, 0.97) 0%,
-      rgba(255, 255, 255, 0.90) 20%,
-      rgba(255, 255, 255, 0.4) 50%,
-      rgba(255, 255, 255, 0.05) 60%);
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0.93) 28%,
+      rgba(255, 255, 255, 0.65) 45%,
+      rgba(255, 255, 255, 0.08) 62%,
+      rgba(255, 255, 255, 0) 75%);
   z-index: 1;
 }
 
@@ -2441,6 +2442,81 @@ p {
   .floating-icon {
     display: none !important;
   }
+
+  /* Clean Split Mobile Hero: Photo Card Top + Text Below (no text over face/car) */
+  .hero {
+    min-height: auto;
+    padding-top: calc(var(--header-height) + 1rem);
+    padding-bottom: 2.5rem;
+    justify-content: flex-start;
+    background: linear-gradient(180deg, #fffdf4 0%, #ffffff 45%);
+  }
+
+  .hero-parallax-bg {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: none !important;
+    width: 90%;
+    max-width: 540px;
+    aspect-ratio: 16 / 10;
+    margin: 0 auto 1.5rem;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 14px 34px rgba(26, 26, 46, 0.12);
+    border: 3px solid #ffffff;
+    outline: 1.5px solid rgba(250, 204, 21, 0.45);
+  }
+
+  #heroBgImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 65% 20%;
+    transform: none !important;
+  }
+
+  .hero-overlay {
+    display: none;
+  }
+
+  .hero-container {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .badge-tag {
+    font-size: 0.72rem;
+    padding: 5px 14px;
+    margin-bottom: 0.85rem;
+  }
+
+  .hero-title {
+    font-size: clamp(1.75rem, 6.5vw, 2.25rem);
+    line-height: 1.15;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-desc {
+    font-size: 0.96rem;
+    line-height: 1.6;
+    margin-bottom: 1.35rem;
+  }
+
+  .hero-actions {
+    margin-bottom: 0;
+    gap: 0.75rem;
+  }
+
+  .hero-scroll-indicator {
+    display: none;
+  }
 }
 
 @media (max-width: 480px) {
@@ -2460,6 +2536,10 @@ p {
     flex-direction: column;
   }
 
+  .hero-actions .btn {
+    width: 100%;
+  }
+
   .btn-lg {
     padding: 0.9rem 1.5rem;
   }
@@ -2467,36 +2547,15 @@ p {
   .section {
     padding: 3.5rem 0;
   }
-
-  /* Responsive Hero Backgrounds */
-  #heroBgImg {
-    content: url('assets/mobile-hero.png');
-    object-position: 80% top;
-    /* Prioritize the person on the right and their face at the top */
-  }
-
-  .hero-parallax-bg {
-    transform: none !important;
-    /* Disable parallax shift on mobile */
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-  }
 }
 
-@media (max-width: 900px) and (min-width: 481px) {
-  #heroBgImg {
-    content: url('assets/tablet-hero.png');
-    object-position: 80% top;
+@media (max-width: 1024px) and (min-width: 769px) {
+  .hero-content {
+    max-width: 460px;
   }
 
-  .hero-parallax-bg {
-    transform: none !important;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
+  #heroBgImg {
+    object-position: 75% 15%;
   }
 }
 
