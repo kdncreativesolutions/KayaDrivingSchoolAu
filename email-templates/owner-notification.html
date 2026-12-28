@@ -3,10 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="x-apple-disable-message-reformatting" />
   <title>New Booking Request - KAYA Driving School</title>
+  <style>
+    @media only screen and (max-width: 520px) {
+      .email-shell {
+        padding: 12px 8px !important;
+      }
+      .email-pad {
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+      }
+      .cta-btn {
+        display: block !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        margin: 0 0 10px 0 !important;
+      }
+    }
+  </style>
 </head>
 <body style="margin:0;padding:0;background-color:#F4F4F0;font-family:Arial,Helvetica,sans-serif;color:#1A1A2E;-webkit-font-smoothing:antialiased;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F4F4F0;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;color:#1A1A2E;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="email-shell" style="background-color:#F4F4F0;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;color:#1A1A2E;">
     <tr>
       <td align="center">
         <!-- Main Container -->
@@ -49,27 +67,19 @@
 
           <!-- Quick Action Buttons -->
           <tr>
-            <td style="padding:12px 24px 22px;">
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                  <td style="padding-right:10px;padding-bottom:8px;">
-                    <a href="tel:{{phone}}" style="display:inline-block;background-color:#FACC15;color:#1A1A2E;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.3;font-weight:700;text-align:center;padding:11px 18px;border-radius:8px;">
-                      Call {{phone}}
-                    </a>
-                  </td>
-                  <td style="padding-bottom:8px;">
-                    <a href="mailto:{{email}}" style="display:inline-block;background-color:#1A1A2E;color:#FFFFFF;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.3;font-weight:700;text-align:center;padding:11px 18px;border-radius:8px;">
-                      Reply via Email
-                    </a>
-                  </td>
-                </tr>
-              </table>
+            <td class="email-pad" style="padding:12px 24px 22px;font-size:0;line-height:0;">
+              <a href="tel:{{phone}}" class="cta-btn" style="display:inline-block;margin:0 8px 10px 0;background-color:#FACC15;border:1px solid #EAB308;color:#111827;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.3;font-weight:700;text-align:center;padding:12px 18px;border-radius:8px;white-space:nowrap;">
+                <span style="color:#111827;text-decoration:none;">Call {{phone}}</span>
+              </a>
+              <a href="mailto:{{email}}" class="cta-btn" style="display:inline-block;margin:0 0 10px 0;background-color:#1A1A2E;border:1px solid #1A1A2E;color:#FFFFFF;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.3;font-weight:700;text-align:center;padding:12px 18px;border-radius:8px;white-space:nowrap;">
+                <span style="color:#FFFFFF;text-decoration:none;">Reply via Email</span>
+              </a>
             </td>
           </tr>
 
           <!-- Student Details Table -->
           <tr>
-            <td style="padding:0 32px 24px;">
+            <td class="email-pad" style="padding:0 32px 24px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FAFAF8;border:1px solid #F0EEE8;border-radius:12px;overflow:hidden;">
                 <tr>
                   <td colspan="2" style="padding:14px 20px;background-color:#1A1A2E;color:#FFFFFF;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;">
@@ -118,7 +128,7 @@
 
           <!-- Message Box -->
           <tr>
-            <td style="padding:0 32px 28px;">
+            <td class="email-pad" style="padding:0 32px 28px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FFFDF2;border:1px solid #FDE68A;border-left:4px solid #FACC15;border-radius:8px;">
                 <tr>
                   <td style="padding:16px 20px;">
