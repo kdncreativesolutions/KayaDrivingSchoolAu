@@ -279,14 +279,208 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     .form-success {
       display: none;
-      background: #f0fdf4;
-      border: 1px solid #86efac;
+      text-align: center;
+      padding: 2.25rem 0.5rem 1.25rem;
+    }
+
+    .success-icon-wrap {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1.35rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 36px rgba(250, 204, 21, 0.45), 0 0 0 10px rgba(250, 204, 21, 0.12);
+    }
+
+    .success-icon-wrap svg {
+      width: 34px;
+      height: 34px;
+      color: #1a1a2e;
+      stroke-width: 3;
+    }
+
+    .success-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.38rem 0.95rem;
+      border-radius: 999px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #047857;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+    }
+
+    .success-badge::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      flex-shrink: 0;
+    }
+
+    .form-success h3 {
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      color: var(--text-heading);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .success-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-body);
+      line-height: 1.65;
+      max-width: 480px;
+      margin: 0 auto 2rem;
+    }
+
+    .success-subtitle strong {
+      color: var(--text-heading);
+      word-break: break-word;
+    }
+
+    .success-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      text-align: left;
+      margin-bottom: 2rem;
+    }
+
+    .success-step-card {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.05rem;
+    }
+
+    .success-step-num {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--yellow-dark);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.4rem;
+    }
+
+    .success-step-card h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin: 0 0 0.2rem;
+    }
+
+    .success-step-card p {
+      font-size: 0.8rem;
+      color: var(--text-body);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .success-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .success-btn-dark,
+    .success-btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.95rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+      white-space: nowrap;
+    }
+
+    .success-btn-dark {
+      background: #0f172a;
+      color: #ffffff;
+      border: 1.5px solid #0f172a;
+    }
+
+    .success-btn-dark:hover {
+      background: #1a1a2e;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.2);
+    }
+
+    .success-btn-wa {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1.5px solid #a7f3d0;
+    }
+
+    .success-btn-wa:hover {
+      background: #d1fae5;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.16);
+    }
+
+    .success-btn-dark svg,
+    .success-btn-wa svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .success-reset-link {
+      background: none;
+      border: none;
+      color: var(--text-body);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 0.25rem 0.5rem;
+    }
+
+    .success-reset-link:hover {
+      color: var(--text-heading);
+    }
+
+    .form-error {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
       border-radius: var(--radius-sm);
       padding: 1.25rem;
       text-align: center;
-      color: #15803d;
-      font-weight: 600;
+      color: #dc2626;
+      font-weight: 500;
       margin-bottom: 1.5rem;
+    }
+
+    .form-error a {
+      color: #b91c1c;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     .map-section {
@@ -319,6 +513,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .booking-form {
         order: -1;
         padding: 2rem;
+      }
+
+      .success-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .success-actions {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -447,14 +649,54 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <!-- Booking Form -->
         <div class="booking-form gsap-reveal-right" id="bookingForm">
-          <h3 style="margin-bottom:0.5rem">Book Your Lesson</h3>
-          <p style="color:var(--text-muted);margin-bottom:2rem;font-size:0.9rem">Fill out the form below and we'll
-            confirm your booking within 2 hours.</p>
-
-          <div class="form-success" id="formSuccess">
-            <i data-lucide="check-circle-2" style="margin-right:8px"></i>
-            Thank you! Your booking request has been received. We'll be in touch within 2 hours.
+          <div id="formHeader">
+            <h3 style="margin-bottom:0.5rem">Book Your Lesson</h3>
+            <p style="color:var(--text-muted);margin-bottom:2rem;font-size:0.9rem">Fill out the form below and we'll
+              confirm your booking within 2 hours.</p>
           </div>
+
+          <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+            <div class="success-icon-wrap">
+              <i data-lucide="check"></i>
+            </div>
+            <div class="success-badge">Booking Request Received</div>
+            <h3>Thank you, <span id="successFirstName">there</span>!</h3>
+            <p class="success-subtitle">
+              We've received your booking request for <strong>KAYA Driving School</strong> and will reply to
+              <strong id="successEmail">your email</strong> within <strong>2 hours</strong>.
+            </p>
+            <div class="success-steps">
+              <div class="success-step-card">
+                <span class="success-step-num">01</span>
+                <h4>We review</h4>
+                <p>Your lesson details</p>
+              </div>
+              <div class="success-step-card">
+                <span class="success-step-num">02</span>
+                <h4>Quick call</h4>
+                <p>Confirm date &amp; pickup</p>
+              </div>
+              <div class="success-step-card">
+                <span class="success-step-num">03</span>
+                <h4>On the road</h4>
+                <p>Start your lesson</p>
+              </div>
+            </div>
+            <div class="success-actions">
+              <a href="services.html" class="success-btn-dark">
+                View our services <i data-lucide="arrow-up-right"></i>
+              </a>
+              <a href="https://wa.me/61489228702?text=Hello%20KAYA%20Driving%20School!%20I%20just%20submitted%20a%20booking%20request."
+                target="_blank" rel="noopener noreferrer" class="success-btn-wa">
+                <i data-lucide="message-circle"></i> Chat on WhatsApp
+              </a>
+            </div>
+            <button type="button" class="success-reset-link" id="submitAnotherBtn">
+              Submit another booking request
+            </button>
+          </div>
+
+          <div class="form-error" id="formError" role="alert"></div>
 
           <form id="contactForm" novalidate>
             <div class="form-row">
@@ -824,7 +1066,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     // �� Form submission handler �����������������
     const form = document.getElementById('contactForm');
+    const formHeader = document.getElementById('formHeader');
     const formSuccess = document.getElementById('formSuccess');
+    const formError = document.getElementById('formError');
+    const successFirstName = document.getElementById('successFirstName');
+    const successEmail = document.getElementById('successEmail');
+    const submitAnotherBtn = document.getElementById('submitAnotherBtn');
     if (form) {
       const phoneInput = document.getElementById('phone');
       const dateInput = document.getElementById('preferredDate');
@@ -882,8 +1129,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         });
       });
 
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
+
+        if (formSuccess) formSuccess.style.display = 'none';
+        if (formError) formError.style.display = 'none';
 
         let isValid = true;
         inputs.forEach(input => {
@@ -910,37 +1160,90 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           return;
         }
 
-        // Send both the booking notification (owner) and auto-reply confirmation (customer) via EmailJS
         const submitBtn = form.querySelector('button[type="submit"]');
         const originalBtnHTML = submitBtn.innerHTML;
+        const restoreButton = () => {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHTML;
+          if (window.lucide) lucide.createIcons();
+        };
+
+        const showError = (msgHTML) => {
+          if (formError) {
+            formError.innerHTML = msgHTML;
+            formError.style.display = 'block';
+            formError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        };
+
+        if (!window.emailjs || typeof emailjs.send !== 'function') {
+          showError('Sorry, the booking service could not load. Please call us directly at <a href="tel:+61489228702">+61 489 228 702</a> or email <a href="mailto:kayadriving@gmail.com">kayadriving@gmail.com</a>.');
+          return;
+        }
+
+        // Snapshot form values once so both templates get the same clean payload
+        const formData = new FormData(form);
+        const templateParams = {
+          firstName: (formData.get('firstName') || '').toString().trim(),
+          lastName: (formData.get('lastName') || '').toString().trim(),
+          email: (formData.get('email') || '').toString().trim(),
+          phone: (formData.get('phone') || '').toString().trim(),
+          service: (formData.get('service') || '').toString().trim(),
+          preferredDate: (formData.get('preferredDate') || '').toString().trim() || 'Not specified',
+          preferredTime: (formData.get('preferredTime') || '').toString().trim() || 'Any time',
+          suburb: (formData.get('suburb') || '').toString().trim() || 'Not specified',
+          licenceType: (formData.get('licenceType') || '').toString().trim(),
+          message: (formData.get('message') || '').toString().trim() || 'No additional message'
+        };
+
+        const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<i data-lucide="loader-2" style="animation:spin 1s linear infinite"></i> Sending...';
         if (window.lucide) lucide.createIcons();
 
-        Promise.all([
-          emailjs.sendForm('service_op1psnx', 'template_cfxzrck', form),
-          emailjs.sendForm('service_op1psnx', 'template_qyqwl8y', form)
-        ])
-          .then(() => {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalBtnHTML;
+        try {
+          // 1. Send owner booking notification first
+          await emailjs.send('service_op1psnx', 'template_cfxzrck', templateParams);
+
+          // 2. Wait >1s before customer auto-reply to respect EmailJS rate limit (1 req/sec).
+          //    Do not fail the booking confirmation if only the auto-reply fails.
+          try {
+            await delay(1200);
+            await emailjs.send('service_op1psnx', 'template_qyqwl8y', templateParams);
+          } catch (autoReplyError) {
+            console.warn('EmailJS customer confirmation error:', autoReplyError);
+          }
+
+          restoreButton();
+          if (formSuccess) {
+            if (successFirstName) successFirstName.textContent = templateParams.firstName || 'there';
+            if (successEmail) successEmail.textContent = templateParams.email || 'your email';
+            if (formHeader) formHeader.style.display = 'none';
+            form.style.display = 'none';
+            formSuccess.style.display = 'block';
+            form.reset();
+            syncDateState();
+            inputs.forEach(input => setFieldError(input, false));
             if (window.lucide) lucide.createIcons();
-            if (formSuccess) {
-              formSuccess.style.display = 'block';
-              form.reset();
-              syncDateState();
-              inputs.forEach(input => setFieldError(input, false));
-              formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-          })
-          .catch((error) => {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalBtnHTML;
-            if (window.lucide) lucide.createIcons();
-            console.error('EmailJS error:', error);
-            alert('Sorry, something went wrong sending your message. Please call us directly at +61 489 228 702 or email kayadriving@gmail.com');
-          });
+            formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        } catch (error) {
+          restoreButton();
+          console.error('EmailJS owner notification error:', error);
+          showError('Sorry, something went wrong sending your message. Please call us directly at <a href="tel:+61489228702">+61 489 228 702</a> or email <a href="mailto:kayadriving@gmail.com">kayadriving@gmail.com</a>.');
+        }
       });
+
+      if (submitAnotherBtn) {
+        submitAnotherBtn.addEventListener('click', () => {
+          if (formSuccess) formSuccess.style.display = 'none';
+          if (formError) formError.style.display = 'none';
+          if (formHeader) formHeader.style.display = 'block';
+          form.style.display = 'block';
+          form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
     }
 
     // �� Pre-select course from URL ?service= param ����������
